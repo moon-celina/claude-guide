@@ -1,0 +1,12 @@
+{
+  "name": "claude-guide",
+  "owner": { "name": "moon-celina" },
+  "metadata": { "description": "클로드 코드 모험 안내서에서 소개하는 직접 만든 모드" },
+  "plugins": [
+    {
+      "name": "model-router",
+      "source": "./plugins/model-router",
+      "description": "작업 종류에 따라 메인 대화의 모델을 고르고, 실제로 답한 모델을 상태 줄에 보여 준다"
+    }
+  ]
+}
