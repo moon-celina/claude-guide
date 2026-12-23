@@ -494,7 +494,7 @@ html{scroll-behavior:smooth}
 3) 경비(blast-radius): https://github.com/anthropics/claude-code-playground 의 blast-radius 모드 설치
 4) 손이(agent-desktop): npx skills add https://github.com/vercel-labs/agent-desktop --skill agent-desktop → npm install -g agent-desktop
 5) 글이(markitdown): pip install "markitdown[all]"
-6) 모델 자동 선택(model-router): 마켓플레이스 moon-celina/claude-guide 추가 → model-router@claude-guide 설치. 자동 선택은 켜지 말고 꺼진 채로 둬.
+6) 모델 자동 선택(model-router): 마켓플레이스 moon-celina/claude-guide 추가 → model-router@claude-guide 설치. 깔면 자동 선택이 켜져 있어. 끄는 말(/model-route off)도 알려 줘.
 7) CLAUDE.md에 도구 별명을 적어 줘. 깔린 것만 넣어: 메모 = claude-mem, 손이 = agent-desktop, 글이 = markitdown
 
 다 끝나면 결과를 표(도구 / 설치됨·실패 / 내가 할 일)로 보여 주고, Claude 앱을 껐다 켜야 하면 알려 줘.</pre></div>
@@ -1201,11 +1201,11 @@ const tools = [
    ana:'공사 전에 "정말 부술까요?" 묻는 현장 감독이에요.',
    ex:'따로 부르지 않아도 늘 지켜봐요',
    inst:'클로드에게: "claude-code-playground의 blast-radius 모드 설치해 줘"', gh:'https://github.com/anthropics/claude-code-playground'},
-  {k:'router',call:0,pick:1,n:'모델 자동 선택',real:'model-router · 직접 만든 것 · 부르지 않아도 돼요',one:'일마다 알맞은 모델(클로드의 두뇌)을 골라 주고, 실제로 답한 모델을 보여 줘요',
-   what:'깔기만 하면 답이 끝날 때마다 상태 줄에 "실제 모델: …"처럼 정말로 답한 모델이 떠요. 모델을 알아서 고르는 기능은 처음엔 꺼져 있어요. 채팅창에 /model-route on을 한 번 치면 켜지고, 그다음부터는 부르지 않아도 부탁한 말을 보고 골라요. 파일 이름 정리·분류·짧은 요약은 Haiku(작고 빠른 두뇌), 설계나 여러 파일 분석은 Opus(깊이 생각하는 두뇌), 나머지는 Sonnet(중간 두뇌)이에요. 끄기는 /model-route off, 지금 상태 보기는 /model-route status예요. /model로 모델을 직접 바꾸면 자동 선택은 스스로 멈춰요. 조심: 부탁한 말 속 낱말로 고르는 간단한 방식이라 어려운 일을 작은 모델에 맡길 때도 있어요. 결과가 아쉬우면 꺼 두세요. 모델이 바뀌면 이전 대화를 다시 읽어야 해서 사용량이 꼭 줄어든다고 할 수는 없어요. 안내서를 만든 사람이 직접 만든 모드라 공식 지원이 없고, 클로드 코드 2.1.287 이상에서 돌아가요.',
+  {k:'router',call:0,pick:1,n:'모델 자동 선택',real:'model-router · 직접 만든 것 · 늘 켜져 있음',one:'일마다 알맞은 모델(클로드의 두뇌)을 골라 주고, 실제로 답한 모델을 보여 줘요',
+   what:'깔고 앱을 껐다 켜면 자동 선택이 바로 켜져 있어요. 부르지 않아도 부탁한 말을 보고 모델을 고르고, 답이 끝나면 상태 줄에 정말로 답한 모델을 보여 줘요. 파일 이름 정리·분류·짧은 요약은 Haiku(작고 빠른 두뇌), 설계나 여러 파일 분석은 Opus(깊이 생각하는 두뇌), 나머지는 Sonnet(중간 두뇌)이에요. 끄기는 /model-route off, 다시 켜기는 /model-route on, 지금 상태 보기는 /model-route status예요. /model로 모델을 직접 바꾸면 자동 선택은 스스로 멈춰요. 조심: 부탁한 말 속 낱말로 고르는 간단한 방식이라 어려운 일을 작은 모델에 맡길 때도 있어요. 결과가 아쉬우면 꺼 두세요. 모델이 바뀌면 이전 대화를 다시 읽어야 해서 사용량이 꼭 줄어든다고 할 수는 없어요. 안내서를 만든 사람이 직접 만든 모드라 공식 지원이 없고, 클로드 코드 2.1.287 이상에서 돌아가요.',
    ana:'심부름은 막내에게, 숙제는 형에게, 어려운 실험은 선생님께 나눠 맡기는 반장이에요.',
-   ex:'/model-route on 을 한 번 치면 그다음부터 알아서 골라요',
-   easy:'마켓플레이스 moon-celina/claude-guide 추가하고 model-router@claude-guide 플러그인 설치해 줘. 안전한지 먼저 확인하고. 자동 선택은 꺼진 채로 둬.',
+   ex:'따로 부르지 않아도 알아서 골라요. 끄려면 /model-route off',
+   easy:'마켓플레이스 moon-celina/claude-guide 추가하고 model-router@claude-guide 플러그인 설치해 줘. 안전한지 먼저 확인하고.',
    inst:'/plugin marketplace add moon-celina/claude-guide\n/plugin install model-router@claude-guide', gh:'https://github.com/moon-celina/claude-guide/tree/main/plugins/model-router', ghn:'설치 파일 보기'},
   {k:'pptx',call:0,pick:1,n:'문서 스킬 묶음',real:'document-skills · 공식(Anthropic) · 워드·엑셀·PPT·PDF 이야기가 나오면 알아서',one:'워드·엑셀·PowerPoint·PDF를 만들고 고치고 읽는 설명서 네 권',
    what:'워드(docx)·엑셀(xlsx)·PPT(pptx)·PDF 파일을 다룰 때 클로드가 알아서 꺼내 보는 작업 수칙과 공구 세트예요. 한 번 깔면 네 가지가 같이 들어와요. 견적서 엑셀, 제안서 PPT처럼 회사 문서를 만들 때 결과가 더 안정적이에요.',

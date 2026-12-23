@@ -39,6 +39,7 @@ const familyOf = (id: string): Alias | undefined => ALIASES.find(a => id.toLower
 
 async function getMode($: EngineInterface): Promise<Mode> {
   const v = await $.store.get('mode')
+  if (v == null) return 'auto' // 처음 깔면 켜진 상태. 사용자가 끄면 'off'가 저장돼 계속 꺼져 있다
   return v === 'auto' || v === 'off' || (typeof v === 'string' && ALIASES.includes(v as Alias)) ? (v as Mode) : 'off'
 }
 

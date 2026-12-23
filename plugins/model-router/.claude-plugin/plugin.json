@@ -1,1 +1,1 @@
-{ "name": "model-router", "version": "0.2.0", "description": "작업 종류에 따라 메인 대화의 모델(Haiku·Sonnet·Opus)을 고르고, 실제로 답한 모델을 확인한다" }
+{ "name": "model-router", "version": "0.3.0", "description": "작업 종류에 따라 메인 대화의 모델(Haiku·Sonnet·Opus)을 고르고, 실제로 답한 모델을 확인한다" }
